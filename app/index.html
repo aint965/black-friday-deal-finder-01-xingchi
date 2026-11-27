@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deal Lantern — Black Friday 2026 Deal Finder</title>
+<meta name="description" content="35 real Black Friday deals, checked on 27 Nov 2026, with an honest verdict on each one. Search and filter by category, store and discount.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <p class="brand"><span class="lantern" aria-hidden="true">&#9679;</span> Deal Lantern</p>
+    <h1>Black Friday deals, checked one by one.</h1>
+    <p class="standfirst"><span id="total-deals">35</span> real deals from Amazon, Best Buy, Walmart and Target &mdash; every price read on Black Friday itself, 27 Nov 2026, with an honest verdict on whether each one is really a deal.</p>
+    <p class="checked-line" id="checked-label">Checked 27 Nov 2026, 13:20 WIB</p>
+  </div>
+</header>
+
+<main>
+  <section class="controls" aria-label="Search and filter deals">
+    <label class="search-label">Search deals
+      <input id="search" type="search" placeholder="Try &ldquo;headphones&rdquo; or &ldquo;LEGO&rdquo;&hellip;" autocomplete="off">
+    </label>
+    <label>Category
+      <select id="category"></select>
+    </label>
+    <label>Store
+      <select id="store"></select>
+    </label>
+    <label>Discount
+      <select id="discount">
+        <option value="all">Any discount</option>
+        <option value="50">50% off or more</option>
+        <option value="30">30% off or more</option>
+        <option value="newlow">New lows only</option>
+      </select>
+    </label>
+    <label>Sort by
+      <select id="sort">
+        <option value="discount">Best discount first</option>
+        <option value="saving">Biggest saving first</option>
+        <option value="price">Lowest price first</option>
+        <option value="name">Name A&ndash;Z</option>
+      </select>
+    </label>
+    <button id="reset" type="button">Clear all</button>
+  </section>
+
+  <p id="deal-count" class="count" aria-live="polite">Showing 35 of 35 deals</p>
+
+  <section id="compare" class="compare" aria-label="Same product at two stores"></section>
+
+  <section id="deal-grid" class="grid" aria-label="Deals"></section>
+
+  <section class="how" aria-label="How the deals were checked">
+    <h2>How a deal earns its verdict</h2>
+    <ul>
+      <li><strong class="verdict verdict-new-low">New low</strong> &mdash; the cheapest price tracked for that product.</li>
+      <li><strong class="verdict verdict-strong">Strong price</strong> &mdash; a real cut, well below the usual price.</li>
+      <li><strong class="verdict verdict-routine">Routine sale</strong> &mdash; a small cut; fine if you need it now.</li>
+      <li><strong class="verdict verdict-inflated">Inflated sale</strong> &mdash; the &ldquo;usual&rdquo; price looks raised; check elsewhere.</li>
+    </ul>
+    <p>Every price on this page was read on 27 Nov 2026 from the store or a deals roundup that names the store. Prices move fast on Black Friday &mdash; the store page is the final word. Deal Lantern takes no money from any store.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Deal Lantern &mdash; an independent Black Friday deal finder. Black Friday 27 Nov 2026, Cyber Monday 30 Nov 2026. All prices in US dollars.</p>
+</footer>
+</body>
+</html>
