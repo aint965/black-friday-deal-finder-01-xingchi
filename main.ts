@@ -13,7 +13,7 @@
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDossier } from "./vendor/makefun-frontend.ts";
@@ -22,11 +22,22 @@ const here = fileURLToPath(new URL(".", import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
 mkdirSync(out, { recursive: true });
+
+// Guard: an entry without its deal data or its screenshots would ship
+// silently, so refuse to build one instead of copying nothing.
+if (!existsSync(join(here, "app", "data.js"))) {
+  throw new Error("app/data.js is missing; refusing to build an entry with no deals");
+}
+const shotDir = join(here, "screenshots");
+const shots = existsSync(shotDir)
+  ? readdirSync(shotDir).filter((f) => /\.(jpe?g|png|webp)$/i.test(f))
+  : [];
+if (shots.length === 0) {
+  throw new Error("screenshots/ has no images; take the 4 dossier screenshots first");
+}
 cpSync(join(here, "app"), join(out, "app"), { recursive: true });
 mkdirSync(join(out, "screenshots"), { recursive: true });
-if (existsSync(join(here, "screenshots"))) {
-  cpSync(join(here, "screenshots"), join(out, "screenshots"), { recursive: true });
-}
+cpSync(shotDir, join(out, "screenshots"), { recursive: true });
 
 // The scorer's own caps (reference/gate.json): only text_max_bytes shapes the
 // bytes; the others refuse an entry the scorer would refuse (more than 4
